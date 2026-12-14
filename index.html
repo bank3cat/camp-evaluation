@@ -370,13 +370,7 @@
             targetEl.classList.add('missing-highlight');
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
-          Swal.fire({
-            icon: 'warning',
-            title: 'กรุณากรอกข้อมูลให้ครบถ้วน',
-            text: `ยังไม่ได้เลือก: ${check.label}`,
-            confirmButtonText: 'ตกลง',
-            confirmButtonColor: '#4f46e5'
-          });
+          ;
           return;
         }
       }
