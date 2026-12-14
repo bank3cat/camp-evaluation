@@ -356,7 +356,7 @@
 
       const formData = new FormData(e.target);
 
-      // ตรวจเช็กตามลำดับ: เพศ -> สถานภาพ -> คำถามทั้ง 13 ข้อ
+     // ตรวจเช็กตามลำดับ: เพศ -> สถานภาพ -> คำถามทั้ง 13 ข้อ -> ส่วนที่ 3
       const requiredChecks = [
         { name: 'gender', elId: 'field-gender', label: 'เพศ' },
         { name: 'status', elId: 'field-status', label: 'สถานภาพ' },
@@ -372,11 +372,11 @@
           if (targetEl) {
             targetEl.classList.add('missing-highlight');
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          };
+          }
+           ;
           return;
         }
       }
-
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
       btn.textContent = 'กำลังบันทึกข้อมูล...';
