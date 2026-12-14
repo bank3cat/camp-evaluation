@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>แบบประเมินความพึงพอใจโครงการ & Dashboard</title>
+  <title>แบบประเมินความพึงพอใจ โครงการพัฒนาทักษะกระบวนการทางวิทยาศาสตร์ฯ</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -15,25 +15,43 @@
       background-color: #4f46e5;
       color: #ffffff;
       border-color: #4f46e5;
-      transform: scale(1.05);
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .missing-highlight {
+      border-color: #f43f5e !important;
+      background-color: #fff1f2 !important;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.25);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      transition: all 0.2s ease;
+    }
+    @media print {
+      body { background: #ffffff !important; }
+      nav, .no-print { display: none !important; }
+      #viewDashboard { display: block !important; max-width: 100% !important; padding: 0 !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
   <!-- Navigation -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="font-semibold text-indigo-700 text-base sm:text-lg">
-        ระบบประเมินความพึงพอใจโครงการ
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <img src="logo_4.jpg" alt="โลโก้ศูนย์ส่งเสริมสมรรถนะ SMT" class="w-9 h-9 rounded-full object-contain bg-white border border-slate-200" />
+        <span class="font-semibold text-indigo-700 text-sm sm:text-base leading-tight">
+          ระบบประเมินความพึงพอใจโครงการ
+        </span>
       </div>
-      <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
+      <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl shrink-0">
         <button id="tabForm" onclick="switchTab('form')"
-          class="px-4 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition">
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-indigo-600 text-white transition">
           แบบประเมิน
         </button>
         <button id="tabDashboard" onclick="switchTab('dashboard')"
-          class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
           Dashboard สรุปผล
         </button>
       </div>
@@ -42,55 +60,66 @@
 
   <!-- ==================== SECTION 1: FORM ==================== -->
   <main id="viewForm" class="max-w-3xl mx-auto px-4 py-8">
-    <!-- Banner จาก Canva (เปลี่ยน src เป็น URL รูป Header ที่ออกแบบจาก Canva ได้) -->
-    <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 rounded-2xl p-6 sm:p-8 text-white shadow-lg mb-6">
-      <!-- หากมีภาพ Banner จาก Canva ให้เปิดใช้แท็ก img ด้านล่าง -->
-      <!-- <img src="URL_ภาพ_BANNER_จาก_CANVA" alt="Project Banner" class="w-full rounded-xl mb-4 object-cover" /> -->
-      <h1 class="text-xl sm:text-2xl font-bold mb-2">แบบประเมินความพึงพอใจโครงการ</h1>
-      <p class="text-indigo-100 text-sm">
-        กรุณาเลือกระดับความพึงพอใจของท่านในแต่ละหัวข้อ (5 = มากที่สุด, 4 = มาก, 3 = ปานกลาง, 2 = น้อย, 1 = น้อยที่สุด)
+    <!-- Header พร้อมโลโก้และชื่อโครงการ -->
+    <div class="bg-gradient-to-br from-indigo-700 via-violet-700 to-purple-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg mb-6 text-center">
+      <div class="inline-block bg-white rounded-full p-1.5 shadow-md mb-4">
+        <img src="logo_4.jpg" alt="โลโก้ศูนย์ส่งเสริมสมรรถนะ SMT" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-contain" />
+      </div>
+      <p class="text-indigo-200 text-xs sm:text-sm font-medium tracking-wide uppercase mb-1">แบบประเมินความพึงพอใจ</p>
+      <h1 class="text-lg sm:text-2xl font-bold leading-snug mb-2">
+        โครงการพัฒนาทักษะกระบวนการทางวิทยาศาสตร์และการเรียนรู้สู่การสร้างสรรค์นวัตกรรมท้องถิ่น
+      </h1>
+      <p class="text-indigo-100 text-sm sm:text-base font-medium">
+        ห้องเรียนพิเศษ SMTE โรงเรียนบรมราชินีนาถราชวิทยาลัย
+      </p>
+      <div class="inline-block mt-3 px-4 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs sm:text-sm text-white">
+        วันที่ 17 ธันวาคม 2569
+      </div>
+      <p class="text-indigo-100/90 text-xs mt-4">
+        เกณฑ์คะแนน: 1 🌱 น้อยที่สุด | 2 🧪 น้อย | 3 🔬 ปานกลาง | 4 ⚡ มาก | 5 🚀 มากที่สุด
       </p>
     </div>
 
-    <form id="evalForm" class="space-y-6">
+    <!-- ปิด novalidate เพื่อใช้ระบบตรวจและเลื่อนหาข้อที่ว่างแบบกำหนดเอง -->
+    <form id="evalForm" novalidate class="space-y-6">
       <!-- ข้อมูลทั่วไป -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
         <h2 class="text-lg font-semibold text-indigo-700 border-b pb-2">ส่วนที่ 1: ข้อมูลทั่วไป</h2>
 
-        <div>
+        <div id="field-gender">
           <label class="block text-sm font-medium mb-2">เพศ <span class="text-rose-500">*</span></label>
           <div class="grid grid-cols-3 gap-3">
             <label class="cursor-pointer">
-              <input type="radio" name="gender" value="ชาย" required class="peer hidden" />
+              <input type="radio" name="gender" value="ชาย" class="peer hidden" onchange="clearHighlight('field-gender')" />
               <div class="text-center py-2.5 px-3 rounded-xl border border-slate-300 text-sm peer-checked:bg-indigo-50 peer-checked:border-indigo-600 peer-checked:text-indigo-700 font-medium transition">ชาย</div>
             </label>
             <label class="cursor-pointer">
-              <input type="radio" name="gender" value="หญิง" required class="peer hidden" />
+              <input type="radio" name="gender" value="หญิง" class="peer hidden" onchange="clearHighlight('field-gender')" />
               <div class="text-center py-2.5 px-3 rounded-xl border border-slate-300 text-sm peer-checked:bg-indigo-50 peer-checked:border-indigo-600 peer-checked:text-indigo-700 font-medium transition">หญิง</div>
             </label>
             <label class="cursor-pointer">
-              <input type="radio" name="gender" value="ไม่ประสงค์ระบุ" required class="peer hidden" />
+              <input type="radio" name="gender" value="ไม่ประสงค์ระบุ" class="peer hidden" onchange="clearHighlight('field-gender')" />
               <div class="text-center py-2.5 px-3 rounded-xl border border-slate-300 text-sm peer-checked:bg-indigo-50 peer-checked:border-indigo-600 peer-checked:text-indigo-700 font-medium transition">ไม่ประสงค์ระบุ</div>
             </label>
           </div>
         </div>
 
-        <div>
+        <div id="field-status">
           <label class="block text-sm font-medium mb-2">สถานภาพ <span class="text-rose-500">*</span></label>
           <div class="grid grid-cols-2 gap-3">
             <label class="cursor-pointer">
-              <input type="radio" name="status" value="นักเรียน" required class="peer hidden" />
+              <input type="radio" name="status" value="นักเรียน" class="peer hidden" onchange="clearHighlight('field-status')" />
               <div class="text-center py-2.5 px-3 rounded-xl border border-slate-300 text-sm peer-checked:bg-indigo-50 peer-checked:border-indigo-600 peer-checked:text-indigo-700 font-medium transition">นักเรียน</div>
             </label>
             <label class="cursor-pointer">
-              <input type="radio" name="status" value="ครู/อาจารย์" required class="peer hidden" />
+              <input type="radio" name="status" value="ครู/อาจารย์" class="peer hidden" onchange="clearHighlight('field-status')" />
               <div class="text-center py-2.5 px-3 rounded-xl border border-slate-300 text-sm peer-checked:bg-indigo-50 peer-checked:border-indigo-600 peer-checked:text-indigo-700 font-medium transition">ครู/อาจารย์</div>
             </label>
           </div>
         </div>
       </div>
 
-      <!-- ส่วนที่ 2: คำถาม 4 ด้าน (สร้างอัตโนมัติด้วย JS) -->
+      <!-- ส่วนที่ 2: คำถาม 4 ด้าน -->
       <div id="questionsContainer" class="space-y-6"></div>
 
       <!-- ส่วนที่ 3: ข้อเสนอแนะ -->
@@ -115,16 +144,44 @@
     </form>
   </main>
 
+  <!-- ==================== SECTION 1.5: THANK YOU PAGE ==================== -->
+  <section id="viewThankYou" class="hidden max-w-xl mx-auto px-4 py-16 text-center">
+    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-slate-200 space-y-5">
+      <div class="inline-block bg-indigo-50 rounded-full p-2">
+        <img src="logo_4.jpg" alt="โลโก้ศูนย์ส่งเสริมสมรรถนะ SMT" class="w-20 h-20 rounded-full object-contain bg-white" />
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-bold text-indigo-700">ขอบคุณสำหรับความคิดเห็น! 🎉</h2>
+        <p class="text-base sm:text-lg font-medium text-slate-800">ระบบบันทึกแบบประเมินของคุณเรียบร้อยแล้ว</p>
+        <p class="text-sm text-slate-500">ข้อมูลของคุณจะช่วยพัฒนาการจัดโครงการในครั้งต่อไป</p>
+      </div>
+      <div class="pt-4">
+        <button onclick="resetToForm()"
+          class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm transition">
+          ทำแบบประเมินอีกครั้ง
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== SECTION 2: DASHBOARD ==================== -->
   <section id="viewDashboard" class="hidden max-w-5xl mx-auto px-4 py-8 space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-2xl font-bold text-slate-900">Dashboard สรุปผลความพึงพอใจ</h1>
-        <p class="text-sm text-slate-500">อัปเดตข้อมูลแบบเรียลไทม์จากฐานข้อมูล Supabase</p>
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="logo_4.jpg" alt="โลโก้ศูนย์ส่งเสริมสมรรถนะ SMT" class="w-14 h-14 rounded-full object-contain bg-white border border-slate-200 shrink-0" />
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Dashboard สรุปผลความพึงพอใจ</h1>
+          <p class="text-xs sm:text-sm text-slate-600">
+            โครงการพัฒนาทักษะกระบวนการทางวิทยาศาสตร์และการเรียนรู้สู่การสร้างสรรค์นวัตกรรมท้องถิ่น (ห้องเรียนพิเศษ SMTE โรงเรียนบรมราชินีนาถราชวิทยาลัย) | วันที่ 17 ธันวาคม 2569
+          </p>
+        </div>
       </div>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2 no-print">
         <button onclick="loadDashboard()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-sm font-medium hover:bg-slate-100">
           รีเฟรชข้อมูล
+        </button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium">
+          🖨️ สั่งพิมพ์รายงาน
         </button>
         <button onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium">
           ดาวน์โหลด CSV
@@ -134,22 +191,22 @@
 
     <!-- KPI Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <p class="text-xs text-slate-500">ผู้ตอบแบบประเมินทั้งหมด</p>
         <p id="kpiTotal" class="text-3xl font-bold text-indigo-600 mt-1">0</p>
         <p class="text-xs text-slate-400 mt-1">คน</p>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <p class="text-xs text-slate-500">ค่าเฉลี่ยรวมทุกด้าน</p>
         <p id="kpiAvg" class="text-3xl font-bold text-violet-600 mt-1">0.00</p>
         <p id="kpiLevel" class="text-xs text-slate-500 mt-1">-</p>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <p class="text-xs text-slate-500">ส่วนเบี่ยงเบนมาตรฐาน (S.D.)</p>
         <p id="kpiSD" class="text-3xl font-bold text-sky-600 mt-1">0.00</p>
         <p class="text-xs text-slate-400 mt-1">ภาพรวมทุกข้อ</p>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <p class="text-xs text-slate-500">ความพึงพอใจในภาพรวมโครงการ</p>
         <p id="kpiOverall" class="text-3xl font-bold text-emerald-600 mt-1">0.00</p>
         <p class="text-xs text-slate-400 mt-1">เต็ม 5.00 คะแนน</p>
@@ -158,22 +215,22 @@
 
     <!-- Charts -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <h3 class="font-semibold text-sm mb-3">สัดส่วนตามเพศ</h3>
         <canvas id="genderChart" height="220"></canvas>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <h3 class="font-semibold text-sm mb-3">สัดส่วนตามสถานภาพ</h3>
         <canvas id="statusChart" height="220"></canvas>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <h3 class="font-semibold text-sm mb-3">ค่าเฉลี่ยความพึงพอใจรายด้าน</h3>
         <canvas id="sectionChart" height="220"></canvas>
       </div>
     </div>
 
     <!-- Table -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-card">
       <div class="p-5 border-b border-slate-200">
         <h3 class="font-semibold text-base">ตารางสรุปค่าเฉลี่ย (x̄) และส่วนเบี่ยงเบนมาตรฐาน (S.D.) รายข้อ</h3>
       </div>
@@ -194,11 +251,11 @@
 
     <!-- Open-ended Feedback -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <h3 class="font-semibold text-base text-indigo-700 mb-3">สิ่งที่ประทับใจมากที่สุด</h3>
         <ul id="impressionList" class="space-y-2 text-sm text-slate-700 max-h-80 overflow-y-auto"></ul>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
         <h3 class="font-semibold text-base text-violet-700 mb-3">ข้อเสนอแนะเพื่อปรับปรุงในครั้งถัดไป</h3>
         <ul id="suggestionList" class="space-y-2 text-sm text-slate-700 max-h-80 overflow-y-auto"></ul>
       </div>
@@ -206,12 +263,16 @@
   </section>
 
   <script>
-    // ======= 1. ตั้งค่าการเชื่อมต่อ Supabase =======
-    const SUPABASE_URL = 'https://cmqyptjxgjgzkmjjphah.supabase.co';
+    // ======= 1. ตั้งค่าการเชื่อมต่อ Supabase (ใส่ค่าเดิมของคุณตรงนี้) =======
+ const SUPABASE_URL = 'https://cmqyptjxgjgzkmjjphah.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtcXlwdGp4Z2pnemttampwaGFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMTIxNjIsImV4cCI6MjExMjc4ODE2Mn0.Cs5DF9AJaBEaAe3dnGhyJceA7N-A4wbm8P68G_tiBVc';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // ======= 2. โครงสร้างคำถามทั้ง 4 ด้าน (13 ข้อ) =======
+    // ======= 2. ไอคอนและข้อความระดับคะแนน (เรียง 1 -> 5) =======
+    const scoreFaces = { 1: '🌱', 2: '🧪', 3: '🔬', 4: '⚡', 5: '🚀' };
+    const scoreLabels = { 1: 'น้อยที่สุด', 2: 'น้อย', 3: 'ปานกลาง', 4: 'มาก', 5: 'มากที่สุด' };
+
+    // ======= 3. โครงสร้างคำถามทั้ง 4 ด้าน (13 ข้อ) =======
     const QUESTION_GROUPS = [
       {
         title: '1. ด้านเนื้อหาและรูปแบบกิจกรรม',
@@ -256,22 +317,23 @@
     let cachedData = [];
     let charts = {};
 
-    // สร้างแบบฟอร์มคำถามอัตโนมัติ
+    // สร้างแบบฟอร์มคำถาม (เรียงคะแนน 1 -> 5 พร้อมไอคอน)
     function renderQuestions() {
       const container = document.getElementById('questionsContainer');
       container.innerHTML = QUESTION_GROUPS.map(group => `
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
           <h2 class="text-lg font-semibold text-indigo-700 border-b pb-2">${group.title}</h2>
           ${group.items.map((item, idx) => `
-            <div class="space-y-2.5 pb-4 border-b border-slate-100 last:border-b-0 last:pb-0">
+            <div id="field-${item.key}" class="space-y-2.5 pb-4 border-b border-slate-100 last:border-b-0 last:pb-0">
               <p class="text-sm font-medium text-slate-800">${idx + 1}. ${item.label} <span class="text-rose-500">*</span></p>
               <div class="grid grid-cols-5 gap-2">
-                ${[5, 4, 3, 2, 1].map(score => `
+                ${[1, 2, 3, 4, 5].map(score => `
                   <label class="rating-btn cursor-pointer">
-                    <input type="radio" name="${item.key}" value="${score}" required class="hidden" />
-                    <span class="flex flex-col items-center justify-center py-2 rounded-xl border border-slate-300 text-slate-700 hover:border-indigo-400 transition">
-                      <strong class="text-base">${score}</strong>
-                      <small class="text-[10px] hidden sm:block">${['น้อยที่สุด','น้อย','ปานกลาง','มาก','มากที่สุด'][score-1]}</small>
+                    <input type="radio" name="${item.key}" value="${score}" class="hidden" onchange="clearHighlight('field-${item.key}')" />
+                    <span class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-300 text-slate-700 hover:border-indigo-400 transition">
+                      <span class="text-xl sm:text-2xl leading-none mb-1">${scoreFaces[score]}</span>
+                      <strong class="text-sm">${score}</strong>
+                      <small class="text-[10px] hidden sm:block opacity-85">${scoreLabels[score]}</small>
                     </span>
                   </label>
                 `).join('')}
@@ -282,14 +344,47 @@
       `).join('');
     }
 
-    // ส่งแบบประเมินไปยัง Supabase
+    function clearHighlight(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) el.classList.remove('missing-highlight');
+    }
+
+    // ตรวจสอบข้อมูลให้ครบ ถ้าไม่ครบให้เด้งไปข้อนั้นทันที
     document.getElementById('evalForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      document.querySelectorAll('.missing-highlight').forEach(el => el.classList.remove('missing-highlight'));
+
+      const formData = new FormData(e.target);
+
+      // ตรวจเช็กตามลำดับ: เพศ -> สถานภาพ -> คำถามทั้ง 13 ข้อ
+      const requiredChecks = [
+        { name: 'gender', elId: 'field-gender', label: 'เพศ' },
+        { name: 'status', elId: 'field-status', label: 'สถานภาพ' },
+        ...ALL_ITEMS.map(item => ({ name: item.key, elId: `field-${item.key}`, label: item.label }))
+      ];
+
+      for (const check of requiredChecks) {
+        if (!formData.get(check.name)) {
+          const targetEl = document.getElementById(check.elId);
+          if (targetEl) {
+            targetEl.classList.add('missing-highlight');
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          Swal.fire({
+            icon: 'warning',
+            title: 'กรุณากรอกข้อมูลให้ครบถ้วน',
+            text: `ยังไม่ได้เลือก: ${check.label}`,
+            confirmButtonText: 'ตกลง',
+            confirmButtonColor: '#4f46e5'
+          });
+          return;
+        }
+      }
+
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
       btn.textContent = 'กำลังบันทึกข้อมูล...';
 
-      const formData = new FormData(e.target);
       const payload = {
         gender: formData.get('gender'),
         status: formData.get('status'),
@@ -308,26 +403,33 @@
       if (error) {
         Swal.fire('บันทึกไม่สำเร็จ', error.message, 'error');
       } else {
-        Swal.fire('ขอบคุณสำหรับการประเมิน', 'บันทึกข้อมูลเรียบร้อยแล้ว', 'success');
         e.target.reset();
+        document.getElementById('viewForm').classList.add('hidden');
+        document.getElementById('viewThankYou').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
 
-    // สลับหน้าจอ Form / Dashboard
+    function resetToForm() {
+      document.getElementById('viewThankYou').classList.add('hidden');
+      document.getElementById('viewForm').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function switchTab(tab) {
       const isForm = tab === 'form';
+      document.getElementById('viewThankYou').classList.add('hidden');
       document.getElementById('viewForm').classList.toggle('hidden', !isForm);
       document.getElementById('viewDashboard').classList.toggle('hidden', isForm);
       document.getElementById('tabForm').className = isForm
-        ? 'px-4 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition'
-        : 'px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition';
+        ? 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-indigo-600 text-white transition'
+        : 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition';
       document.getElementById('tabDashboard').className = !isForm
-        ? 'px-4 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition'
-        : 'px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition';
+        ? 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-indigo-600 text-white transition'
+        : 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition';
       if (!isForm) loadDashboard();
     }
 
-    // คำนวณสถิติ
     function calcMean(arr) {
       return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
     }
@@ -345,7 +447,6 @@
       return 'น้อยที่สุด';
     }
 
-    // โหลดข้อมูล Dashboard
     async function loadDashboard() {
       const { data, error } = await supabaseClient
         .from('project_evaluations')
@@ -366,7 +467,6 @@
         return;
       }
 
-      // KPI รวม
       const allScores = cachedData.flatMap(row => ALL_ITEMS.map(i => row[i.key]));
       const overallMean = calcMean(allScores);
       const overallSD = calcSD(allScores);
@@ -377,14 +477,12 @@
       document.getElementById('kpiSD').textContent = overallSD.toFixed(2);
       document.getElementById('kpiOverall').textContent = q44Mean.toFixed(2);
 
-      // กราฟเพศ & สถานภาพ
       const countBy = (field, labels) => labels.map(l => cachedData.filter(r => r[field] === l).length);
       renderChart('genderChart', 'doughnut', ['ชาย', 'หญิง', 'ไม่ประสงค์ระบุ'],
         countBy('gender', ['ชาย', 'หญิง', 'ไม่ประสงค์ระบุ']), ['#4f46e5', '#ec4899', '#94a3b8']);
       renderChart('statusChart', 'doughnut', ['นักเรียน', 'ครู/อาจารย์'],
         countBy('status', ['นักเรียน', 'ครู/อาจารย์']), ['#8b5cf6', '#10b981']);
 
-      // กราฟรายด้าน
       const sectionMeans = QUESTION_GROUPS.map(g => {
         const vals = cachedData.flatMap(r => g.items.map(i => r[i.key]));
         return Number(calcMean(vals).toFixed(2));
@@ -392,7 +490,6 @@
       renderChart('sectionChart', 'bar', QUESTION_GROUPS.map(g => g.shortTitle),
         sectionMeans, ['#6366f1', '#8b5cf6', '#0ea5e9', '#10b981'], true);
 
-      // ตารางรายข้อ
       let rowsHtml = '';
       QUESTION_GROUPS.forEach(group => {
         rowsHtml += `<tr class="bg-indigo-50/60 font-semibold text-indigo-800"><td colspan="4" class="py-2.5 px-4">${group.title}</td></tr>`;
@@ -411,7 +508,6 @@
       });
       document.getElementById('statsTableBody').innerHTML = rowsHtml;
 
-      // ข้อเสนอแนะ
       const renderList = (elId, field) => {
         const items = cachedData.map(r => r[field]).filter(Boolean);
         document.getElementById(elId).innerHTML = items.length
@@ -440,7 +536,6 @@
       return div.innerHTML;
     }
 
-    // ส่งออก CSV รองรับภาษาไทยใน Excel
     function exportCSV() {
       if (!cachedData.length) return;
       const headers = ['วันที่', 'เพศ', 'สถานภาพ', ...ALL_ITEMS.map(i => i.label), 'สิ่งที่ประทับใจ', 'ข้อเสนอแนะ'];
@@ -456,7 +551,7 @@
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = 'evaluation_results.csv';
+      link.download = 'evaluation_SMTE_2569.csv';
       link.click();
     }
 
