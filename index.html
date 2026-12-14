@@ -362,8 +362,16 @@ const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
 
       const formData = new FormData(e.target);
 
-     // ตรวจเช็กตามลำดับ: เพศ -> สถานภาพ -> คำถามทั้ง 13 ข้อ -> ส่วนที่ 3
-    for (const check of requiredChecks) {
+    // ตรวจเช็กตามลำดับ: เพศ -> สถานภาพ -> คำถามทั้ง 13 ข้อ -> ส่วนที่ 3
+      const requiredChecks = [
+        { name: 'gender', elId: 'field-gender', label: 'เพศ' },
+        { name: 'status', elId: 'field-status', label: 'สถานภาพ' },
+        ...ALL_ITEMS.map(item => ({ name: item.key, elId: `field-${item.key}`, label: item.label })),
+        { name: 'impression', elId: 'field-impression', label: 'สิ่งที่ประทับใจมากที่สุดในกิจกรรมครั้งนี้' },
+        { name: 'suggestion', elId: 'field-suggestion', label: 'ข้อเสนอแนะเพื่อปรับปรุงการจัดค่ายในครั้งถัดไป' }
+      ];
+
+      for (const check of requiredChecks) {
         const val = formData.get(check.name);
         if (!val || !val.toString().trim()) {
           const targetEl = document.getElementById(check.elId);
@@ -371,10 +379,8 @@ const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
             targetEl.classList.add('missing-highlight');
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
-.then(() => {
-            const inputEl = document.getElementById(check.name);
-            if (inputEl) inputEl.focus();
-          });
+          const inputEl = document.getElementById(check.name);
+          if (inputEl) inputEl.focus();
           return;
         }
       }
