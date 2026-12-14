@@ -122,17 +122,23 @@
       <!-- ส่วนที่ 2: คำถาม 4 ด้าน -->
       <div id="questionsContainer" class="space-y-6"></div>
 
-      <!-- ส่วนที่ 3: ข้อเสนอแนะ -->
+     <!-- ส่วนที่ 3: ข้อเสนอแนะ -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
         <h2 class="text-lg font-semibold text-indigo-700 border-b pb-2">ส่วนที่ 3: ความคิดเห็นและข้อเสนอแนะเพิ่มเติม</h2>
-        <div>
-          <label for="impression" class="block text-sm font-medium mb-2">สิ่งที่ประทับใจมากที่สุดในกิจกรรมครั้งนี้</label>
+        <div id="field-impression">
+          <label for="impression" class="block text-sm font-medium mb-2">
+            สิ่งที่ประทับใจมากที่สุดในกิจกรรมครั้งนี้ <span class="text-rose-500">*</span>
+          </label>
           <textarea id="impression" name="impression" rows="3" placeholder="เช่น ชอบตอนได้ลงมือทดลองปฏิบัติจริง เพราะ..."
+            oninput="clearHighlight('field-impression')"
             class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
-        <div>
-          <label for="suggestion" class="block text-sm font-medium mb-2">ข้อเสนอแนะเพื่อปรับปรุงการจัดค่ายในครั้งถัดไป</label>
+        <div id="field-suggestion">
+          <label for="suggestion" class="block text-sm font-medium mb-2">
+            ข้อเสนอแนะเพื่อปรับปรุงการจัดค่ายในครั้งถัดไป <span class="text-rose-500">*</span>
+          </label>
           <textarea id="suggestion" name="suggestion" rows="3" placeholder="เช่น อยากให้เพิ่มเวลาในแต่ละฐานกิจกรรม..."
+            oninput="clearHighlight('field-suggestion')"
             class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
       </div>
@@ -264,8 +270,8 @@
 
   <script>
     // ======= 1. ตั้งค่าการเชื่อมต่อ Supabase (ใส่ค่าเดิมของคุณตรงนี้) =======
- const SUPABASE_URL = 'https://cmqyptjxgjgzkmjjphah.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtcXlwdGp4Z2pnemttampwaGFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMTIxNjIsImV4cCI6MjExMjc4ODE2Mn0.Cs5DF9AJaBEaAe3dnGhyJceA7N-A4wbm8P68G_tiBVc';
+const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // ======= 2. ไอคอนและข้อความระดับคะแนน (เรียง 1 -> 5) =======
@@ -357,15 +363,7 @@
       const formData = new FormData(e.target);
 
      // ตรวจเช็กตามลำดับ: เพศ -> สถานภาพ -> คำถามทั้ง 13 ข้อ -> ส่วนที่ 3
-      const requiredChecks = [
-        { name: 'gender', elId: 'field-gender', label: 'เพศ' },
-        { name: 'status', elId: 'field-status', label: 'สถานภาพ' },
-        ...ALL_ITEMS.map(item => ({ name: item.key, elId: `field-${item.key}`, label: item.label })),
-        { name: 'impression', elId: 'field-impression', label: 'สิ่งที่ประทับใจมากที่สุดในกิจกรรมครั้งนี้' },
-        { name: 'suggestion', elId: 'field-suggestion', label: 'ข้อเสนอแนะเพื่อปรับปรุงการจัดค่ายในครั้งถัดไป' }
-      ];
-
-      for (const check of requiredChecks) {
+    for (const check of requiredChecks) {
         const val = formData.get(check.name);
         if (!val || !val.toString().trim()) {
           const targetEl = document.getElementById(check.elId);
@@ -373,7 +371,10 @@
             targetEl.classList.add('missing-highlight');
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
-           ;
+.then(() => {
+            const inputEl = document.getElementById(check.name);
+            if (inputEl) inputEl.focus();
+          });
           return;
         }
       }
